@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SINDHU</title>
+<style>
+:root{--bg:#fff7ec;--bg2:#ffe3bd;--card:#ffffff;--text:#1f1a14;--muted:#6b5f52;--line:#e6d5bd;--accent:#e8731a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15110d;--bg2:#2a1c10;--card:#211a14;--text:#f4ece1;--muted:#a99b8a;--line:#3a2e22;--accent:#ff9a45}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:var(--text);background:linear-gradient(180deg,var(--bg2),var(--bg) 55%);display:flex;flex-direction:column}
+header{display:flex;justify-content:flex-end;padding:14px 20px}
+select{font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px 14vh;text-align:center}
+h1{margin:0 0 28px;font-size:clamp(48px,11vw,84px);letter-spacing:.04em;font-weight:800;background:linear-gradient(90deg,#ff9933 0%,#ff9933 33%,#1f6fd1 50%,#138808 67%,#138808 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{display:flex;align-items:center;gap:10px;width:min(640px,100%);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.bar:focus-within{box-shadow:0 4px 18px rgba(232,115,26,.25);border-color:var(--accent)}
+.bar input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--text);font-size:17px;padding:10px 0}
+.go{border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<select id="lang" aria-label="Language"></select>
+</header>
+<main>
+<h1>SINDHU</h1>
+<div class="bar">
+<span aria-hidden="true">🔍</span>
+<input id="q" type="text" autocomplete="off" autofocus aria-label="Search">
+<button class="go" id="go"></button>
+</div>
+</main>
+<script>
+var LG=[["en","English","Search anything in India…","Search"],
+["hi","हिन्दी","भारत में कुछ भी खोजें…","खोजें"],
+["bn","বাংলা","ভারতে যেকোনো কিছু খুঁজুন…","খুঁজুন"],
+["ta","தமிழ்","இந்தியாவில் எதையும் தேடுங்கள்…","தேடு"],
+["te","తెలుగు","భారతదేశంలో ఏదైనా వెతకండి…","వెతుకు"],
+["mr","मराठी","भारतात काहीही शोधा…","शोधा"],
+["gu","ગુજરાતી","ભારતમાં કંઈપણ શોધો…","શોધો"],
+["kn","ಕನ್ನಡ","ಭಾರತದಲ್ಲಿ ಏನನ್ನಾದರೂ ಹುಡುಕಿ…","ಹುಡುಕಿ"],
+["ml","മലയാളം","ഇന്ത്യയിൽ എന്തും തിരയൂ…","തിരയുക"],
+["pa","ਪੰਜਾਬੀ","ਭਾਰਤ ਵਿੱਚ ਕੁਝ ਵੀ ਖੋਜੋ…","ਖੋਜੋ"],
+["or","ଓଡ଼ିଆ","ଭାରତରେ ଯେକୌଣସି ଜିନିଷ ଖୋଜନ୍ତୁ…","ଖୋଜନ୍ତୁ"],
+["ur","اردو","بھارت میں کچھ بھی تلاش کریں…","تلاش"]];
+var $=function(i){return document.getElementById(i)};
+var cur=0;
+$("lang").innerHTML=LG.map(function(l,i){return '<option value="'+i+'">'+l[1]+'</option>'}).join("");
+function paint(){var l=LG[cur];$("q").placeholder=l[2];$("go").textContent=l[3];document.documentElement.lang=l[0];
+$("q").dir=l[0]==="ur"?"rtl":"ltr";}
+function run(){var v=$("q").value.trim();if(!v)return;
+window.open("https://www.google.com/search?q="+encodeURIComponent(v)+"&gl=in&hl="+LG[cur][0],"_blank","noopener");}
+$("lang").onchange=function(){cur=+this.value;paint();};
+$("go").onclick=run;
+$("q").addEventListener("keydown",function(e){if(e.key==="Enter")run();});
+paint();
+</script>
+</body>
+</html>
